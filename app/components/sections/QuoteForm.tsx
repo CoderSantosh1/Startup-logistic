@@ -2,22 +2,15 @@
 
 import Image from "next/image";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { cargoTypes } from "../../lib/site";
+import { site, type QuoteFormData, type SectionProps } from "@/data";
 import Reveal from "../ui/Reveal";
-import { emptyQuote, validateQuote, type QuoteErrors, type QuoteInput } from "../../lib/validation";
+import { emptyQuote, quoteFields, validateQuote, type QuoteErrors, type QuoteInput } from "../../lib/validation";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; reference: string } | { kind: "error"; message: string };
 
-const fields: { name: keyof QuoteInput; label: string; type?: string; placeholder: string; autoComplete?: string }[] = [
-  { name: "name", label: "Full name", placeholder: "Jane Doe", autoComplete: "name" },
-  { name: "email", label: "Email", type: "email", placeholder: "jane@company.com", autoComplete: "email" },
-  { name: "phone", label: "Phone", type: "tel", placeholder: "+1 555 123 4567", autoComplete: "tel" },
-  { name: "weight", label: "Weight (kg)", type: "number", placeholder: "1200" },
-  { name: "origin", label: "Pickup city", placeholder: "Los Angeles" },
-  { name: "destination", label: "Delivery city", placeholder: "Chicago" },
-];
 
-export default function QuoteForm() {
+export default function QuoteForm({ data = site.quote }: SectionProps<QuoteFormData>) {
+  const fields = quoteFields(data.fields);
   const [values, setValues] = useState<QuoteInput>(emptyQuote);
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof QuoteInput, boolean>>>({});
@@ -45,7 +38,7 @@ export default function QuoteForm() {
       return;
     }
     // Static site: no API call. The request is confirmed in the browser only.
-    setStatus({ kind: "sent", reference: `VT-${Date.now().toString(36).toUpperCase()}` });
+    setStatus({ kind: "sent", reference: `${data.referencePrefix}-${Date.now().toString(36).toUpperCase()}` });
     setValues(emptyQuote);
     setTouched({});
   };
@@ -58,13 +51,13 @@ export default function QuoteForm() {
 
   return (
     <section id="quote" className="relative isolate overflow-hidden py-20 sm:py-28">
-      <Image src="/image/quote-bg.svg" alt="" fill sizes="100vw" className="animate-slow-zoom -z-10 object-cover" />
+      <Image src={data.bgImage} alt="" fill sizes="100vw" className="animate-slow-zoom -z-10 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/20" />
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <Reveal variant="left" className="text-white">
-          <p className="text-sm font-medium tracking-[0.25em] text-white/70 uppercase">Get a quote</p>
-          <h2 className="mt-3 text-4xl tracking-tight sm:text-6xl">Tell us where. We&apos;ll handle the rest.</h2>
-          <p className="mt-4 text-lg text-white/80">Reply within 2 business hours.</p>
+          <p className="text-sm font-medium tracking-[0.25em] text-white/70 uppercase">{data.badge}</p>
+          <h2 className="mt-3 text-4xl tracking-tight sm:text-6xl">{data.title}</h2>
+          <p className="mt-4 text-lg text-white/80">{data.description}</p>
         </Reveal>
 
         <Reveal variant="right" delay={150}>
@@ -72,12 +65,12 @@ export default function QuoteForm() {
           {status.kind === "sent" ? (
             <div className="py-10 text-center" role="status">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-700">✓</div>
-              <h3 className="mt-4 text-2xl font-medium">Quote request received</h3>
+              <h3 className="mt-4 text-2xl font-medium">{data.success.title}</h3>
               <p className="mt-2 text-ink/70">
-                Reference <strong>{status.reference}</strong>. We&apos;ll be in touch shortly.
+                Reference <strong>{status.reference}</strong>. {data.success.text}
               </p>
               <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-6 rounded-sm bg-brand px-6 py-3 font-medium text-white uppercase hover:bg-brand-light">
-                New request
+                {data.success.buttonLabel}
               </button>
             </div>
           ) : (
@@ -91,7 +84,7 @@ export default function QuoteForm() {
                     <input
                       id={`quote-${f.name}`}
                       name={f.name}
-                      type={f.type ?? "text"}
+                      type={f.type}
                       inputMode={f.type === "number" ? "decimal" : undefined}
                       min={f.type === "number" ? 0 : undefined}
                       placeholder={f.placeholder}
@@ -112,7 +105,7 @@ export default function QuoteForm() {
                 ))}
                 <div className="sm:col-span-2">
                   <label htmlFor="quote-cargoType" className="text-sm font-medium">
-                    Cargo type <span className="text-brand">*</span>
+                    {data.cargo.label} <span className="text-brand">*</span>
                   </label>
                   <select
                     id="quote-cargoType"
@@ -124,8 +117,8 @@ export default function QuoteForm() {
                     aria-describedby={show("cargoType") ? "quote-cargoType-error" : undefined}
                     className={inputCls("cargoType")}
                   >
-                    <option value="">Select cargo type</option>
-                    {cargoTypes.map((c) => (
+                    <option value="">{data.cargo.placeholder}</option>
+                    {data.cargo.options.map((c) => (
                       <option key={c} value={c}>
                         {c}
                       </option>
@@ -139,21 +132,21 @@ export default function QuoteForm() {
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="quote-message" className="text-sm font-medium">
-                    Notes <span className="text-ink/50">(optional)</span>
+                    {data.message.label} <span className="text-ink/50">(optional)</span>
                   </label>
                   <textarea
                     id="quote-message"
                     name="message"
                     rows={3}
-                    maxLength={500}
+                    maxLength={data.message.maxLength}
                     value={values.message}
                     onChange={onChange}
                     onBlur={() => onBlur("message")}
                     aria-invalid={Boolean(show("message"))}
                     className={inputCls("message")}
-                    placeholder="Pickup date, special handling…"
+                    placeholder={data.message.placeholder}
                   />
-                  <p className="mt-1 text-right text-xs text-ink/50">{values.message.length}/500</p>
+                  <p className="mt-1 text-right text-xs text-ink/50">{values.message.length}/{data.message.maxLength}</p>
                 </div>
               </div>
               <p id="quote-status" role="alert" className="mt-2 min-h-5 text-sm text-red-600">
@@ -164,7 +157,7 @@ export default function QuoteForm() {
                 disabled={status.kind === "sending"}
                 className="mt-2 w-full rounded-sm bg-brand px-6 py-4 font-medium tracking-wide text-white uppercase transition hover:bg-brand-light disabled:opacity-60"
               >
-                {status.kind === "sending" ? "Sending…" : "Get my quote"}
+                {status.kind === "sending" ? "Sending…" : data.submitLabel}
               </button>
             </>
           )}

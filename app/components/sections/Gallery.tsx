@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { galleryCategories, galleryItems, type GalleryCategory } from "../../lib/site";
+import { site, type GalleryData, type SectionProps } from "@/data";
 import Reveal from "../ui/Reveal";
 
-export default function Gallery() {
-  const [filter, setFilter] = useState<GalleryCategory>("All");
+export default function Gallery({ data = site.gallery }: SectionProps<GalleryData>) {
+  const categories = [data.allLabel, ...data.categories];
+  const galleryItems = data.items;
+  const [filter, setFilter] = useState(data.allLabel);
   const [index, setIndex] = useState<number | null>(null);
 
-  const items = filter === "All" ? galleryItems : galleryItems.filter((g) => g.category === filter);
+  const items = filter === data.allLabel ? galleryItems : galleryItems.filter((g) => g.category === filter);
 
   const close = useCallback(() => setIndex(null), []);
   const step = useCallback(
@@ -38,13 +40,13 @@ export default function Gallery() {
     <section id="gallery" className="bg-cream py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal variant="up" className="mb-10 text-center sm:mb-12">
-          <p className="text-sm font-medium tracking-[0.25em] text-brand uppercase">On the move</p>
-          <h2 className="mt-3 text-4xl tracking-tight sm:text-5xl">Gallery</h2>
+          <p className="text-sm font-medium tracking-[0.25em] text-brand uppercase">{data.badge}</p>
+          <h2 className="mt-3 text-4xl tracking-tight sm:text-5xl">{data.title}</h2>
           <span className="title-line text-brand" aria-hidden />
         </Reveal>
 
         <div role="tablist" aria-label="Filter gallery" className="mb-8 flex flex-wrap justify-center gap-2">
-          {galleryCategories.map((c) => (
+          {categories.map((c) => (
             <button
               key={c}
               type="button"
@@ -62,7 +64,7 @@ export default function Gallery() {
 
         <ul className="grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 lg:grid-cols-4">
           {items.map((g, i) => (
-            <Reveal as="li" key={g.src} variant="zoom" delay={(i % 4) * 110} className={i % 5 === 0 ? "col-span-2 row-span-2" : ""}>
+            <Reveal as="li" key={g.id} variant="zoom" delay={(i % 4) * 110} className={i % 5 === 0 ? "col-span-2 row-span-2" : ""}>
               <button
                 type="button"
                 onClick={() => setIndex(i)}

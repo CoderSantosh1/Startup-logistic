@@ -2,20 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { navLinks } from "../../lib/site";
+import { site, type HeaderData, type SectionProps } from "@/data";
 
-export default function Header() {
-  const [active, setActive] = useState<string>("home");
+export default function Header({ data = site.header }: SectionProps<HeaderData>) {
+  const navLinks = data.navItems;
+  const idsKey = [...navLinks, data.cta].map((l) => l.href.replace(/^#/, "")).join(",");
+  const [active, setActive] = useState<string>(idsKey.split(",")[0]);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const ids = [...navLinks.map((l) => l.id), "quote"];
+    const sectionIds = idsKey.split(",");
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
       const line = window.innerHeight * 0.35;
-      let current = "home";
-      for (const id of ids) {
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
@@ -28,7 +30,7 @@ export default function Header() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [idsKey]);
 
   useEffect(() => {
     if (!open) return;
@@ -44,8 +46,8 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#home" aria-label="Vector Transit home" className="shrink-0">
-          <Image src="/image/logo.svg" alt="Vector Transit" width={132} height={48} preload />
+        <a href={navLinks[0].href} aria-label={`${data.logo.alt} home`} className="shrink-0">
+          <Image src={data.logo.src} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} preload />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-3 lg:flex">
@@ -53,10 +55,10 @@ export default function Header() {
             {navLinks.map((l) => (
               <li key={l.id}>
                 <a
-                  href={`#${l.id}`}
-                  aria-current={active === l.id ? "true" : undefined}
+                  href={l.href}
+                  aria-current={active === l.href.slice(1) ? "true" : undefined}
                   className={`block rounded px-3 py-1.5 text-[15px] text-ink transition hover:text-brand ${
-                    active === l.id ? "font-medium text-brand underline underline-offset-4" : ""
+                    active === l.href.slice(1) ? "font-medium text-brand underline underline-offset-4" : ""
                   }`}
                 >
                   {l.label}
@@ -65,10 +67,10 @@ export default function Header() {
             ))}
           </ul>
           <a
-            href="#quote"
+            href={data.cta.href}
             className="rounded-sm bg-brand px-7 py-3 text-[15px] font-medium tracking-wide text-white uppercase shadow transition hover:bg-brand-light"
           >
-            Get a Quote
+            {data.cta.label}
           </a>
         </nav>
 
@@ -95,10 +97,10 @@ export default function Header() {
           {navLinks.map((l) => (
             <li key={l.id}>
               <a
-                href={`#${l.id}`}
+                href={l.href}
                 onClick={() => setOpen(false)}
                 className={`block rounded px-3 py-3 text-white hover:bg-white/10 ${
-                  active === l.id ? "bg-white/15 font-medium" : ""
+                  active === l.href.slice(1) ? "bg-white/15 font-medium" : ""
                 }`}
               >
                 {l.label}
@@ -107,11 +109,11 @@ export default function Header() {
           ))}
           <li>
             <a
-              href="#quote"
+              href={data.cta.href}
               onClick={() => setOpen(false)}
               className="mt-2 block rounded bg-white px-3 py-3 text-center font-medium text-brand uppercase"
             >
-              Get a Quote
+              {data.cta.label}
             </a>
           </li>
         </ul>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
+import { site } from "@/data";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -8,13 +9,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Vector Transit | Logistics, Redefined",
-  description: "Road, ocean, air, rail and warehousing logistics. Delivery, perfected.",
-  icons: { icon: "/image/logo-mark.svg" },
+  title: site.brand.siteTitle,
+  description: site.brand.siteDescription,
+  icons: { icon: site.brand.logoMark },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5a0a26",
+  themeColor: site.brand.themeColor,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

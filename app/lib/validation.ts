@@ -1,4 +1,7 @@
-import { cargoTypes } from "./site";
+import { site, type QuoteField } from "@/data";
+
+const cargoTypes = site.quote.cargo.options;
+const messageMax = site.quote.message.maxLength;
 
 export type QuoteInput = {
   name: string;
@@ -10,6 +13,18 @@ export type QuoteInput = {
   weight: string;
   message: string;
 };
+
+const quoteKeys = new Set(["name", "email", "phone", "origin", "destination", "cargoType", "weight", "message"]);
+const inputTypes = new Set(["text", "email", "tel", "number"]);
+
+/** Checks the form fields from the JSON: each name must be a QuoteInput key and each type a supported input type. */
+export function quoteFields(fields: QuoteField[]) {
+  return fields.map((f) => {
+    if (!quoteKeys.has(f.name)) throw new Error(`Unknown quote field "${f.name}" in vector-transit.json`);
+    if (!inputTypes.has(f.type)) throw new Error(`Unsupported input type "${f.type}" for field "${f.name}"`);
+    return { ...f, name: f.name as keyof QuoteInput };
+  });
+}
 
 export type QuoteErrors = Partial<Record<keyof QuoteInput, string>>;
 
@@ -49,14 +64,14 @@ export function validateQuote(input: QuoteInput): QuoteErrors {
   else if (input.destination.trim().toLowerCase() === input.origin.trim().toLowerCase())
     e.destination = "Delivery must differ from pickup.";
 
-  if (!(cargoTypes as readonly string[]).includes(input.cargoType)) e.cargoType = "Choose a cargo type.";
+  if (!cargoTypes.includes(input.cargoType)) e.cargoType = "Choose a cargo type.";
 
   const w = Number(input.weight);
   if (!input.weight.trim()) e.weight = "Weight is required.";
   else if (!Number.isFinite(w) || w <= 0) e.weight = "Enter a weight above 0.";
   else if (w > 100000) e.weight = "For loads over 100,000 kg, call us.";
 
-  if (input.message.length > 500) e.message = "Keep it under 500 characters.";
+  if (input.message.length > messageMax) e.message = `Keep it under ${messageMax} characters.`;
   return e;
 }
 

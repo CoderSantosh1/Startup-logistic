@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { contact, navLinks, services } from "../../lib/site";
+import { site, type FooterData, type SectionProps } from "@/data";
 import { isEmail, mailHref, mapHref, telHref } from "../../lib/validation";
+import { SocialIcon } from "../ui/icons";
 import Reveal from "../ui/Reveal";
 
-function Newsletter() {
+function Newsletter({ text }: { text: FooterData["newsletter"] }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -21,7 +22,7 @@ function Newsletter() {
     setEmail("");
   };
 
-  if (done) return <p role="status" className="text-sm text-white/80">Thanks — you&apos;re subscribed.</p>;
+  if (done) return <p role="status" className="text-sm text-white/80">{text.success}</p>;
 
   return (
     <form noValidate onSubmit={onSubmit} aria-label="Newsletter">
@@ -33,7 +34,7 @@ function Newsletter() {
           id="newsletter-email"
           type="email"
           autoComplete="email"
-          placeholder="Your email"
+          placeholder={text.placeholder}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -46,7 +47,7 @@ function Newsletter() {
           }`}
         />
         <button type="submit" className="rounded-r-sm bg-white px-5 font-medium text-brand hover:bg-cream">
-          Join
+          {text.buttonLabel}
         </button>
       </div>
       {error && (
@@ -58,28 +59,22 @@ function Newsletter() {
   );
 }
 
-const socials = [
-  { label: "Facebook", d: "M14 8h3V4h-3a4 4 0 00-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z" },
-  { label: "Instagram", d: "M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5.5-1.5h.01" },
-  { label: "LinkedIn", d: "M4 9h4v11H4zM6 3a2 2 0 110 4 2 2 0 010-4zm4 6h4v1.6c.6-1 1.9-1.8 3.5-1.8 3 0 3.5 2 3.5 4.6V20h-4v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20h-4z" },
-  { label: "X", d: "M4 4l16 16M20 4L4 20" },
-];
-
-export default function Footer() {
+export default function Footer({ data = site.footer }: SectionProps<FooterData>) {
+  const { contact } = data;
+  const navLinks = site.header.navItems;
+  const services = site.services.services;
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <Reveal variant="up" delay={0}>
         <div>
-          <Image src="/image/logo.svg" alt="Vector Transit" width={140} height={51} />
-          <p className="mt-5 text-white/60">Logistics, redefined.</p>
+          <Image src={data.logo.src} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} />
+          <p className="mt-5 text-white/60">{data.tagline}</p>
           <ul className="mt-6 flex gap-3">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href="#home" aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition hover:bg-white hover:text-brand">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d={s.d} />
-                  </svg>
+            {data.socials.map((s) => (
+              <li key={s.id}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition hover:bg-white hover:text-brand">
+                  <SocialIcon name={s.icon} />
                 </a>
               </li>
             ))}
@@ -89,18 +84,18 @@ export default function Footer() {
 
         <Reveal variant="up" delay={120}>
         <nav aria-label="Footer">
-          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">Explore</h3>
+          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.exploreTitle}</h3>
           <ul className="mt-5 space-y-3">
             {navLinks.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} className="text-white/80 transition hover:text-white">
+                <a href={l.href} className="text-white/80 transition hover:text-white">
                   {l.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#quote" className="text-white/80 transition hover:text-white">
-                Get a Quote
+              <a href={site.header.cta.href} className="text-white/80 transition hover:text-white">
+                {site.header.cta.label}
               </a>
             </li>
           </ul>
@@ -109,10 +104,10 @@ export default function Footer() {
 
         <Reveal variant="up" delay={240}>
         <div>
-          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">Services</h3>
+          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.servicesTitle}</h3>
           <ul className="mt-5 space-y-3">
             {services.map((s) => (
-              <li key={s.title}>
+              <li key={s.id}>
                 <a href="#services" className="text-white/80 transition hover:text-white">
                   {s.title}
                 </a>
@@ -124,7 +119,7 @@ export default function Footer() {
 
         <Reveal variant="up" delay={360}>
         <div>
-          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">Contact us</h3>
+          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.contactTitle}</h3>
 
           <address className="mt-5 space-y-4 text-sm text-white/70 not-italic">
             <p className="flex items-start gap-3">
@@ -149,17 +144,24 @@ export default function Footer() {
             </p>
           </address>
 
-          <h3 className="mt-8 text-sm font-medium tracking-[0.2em] text-white/50 uppercase">Stay updated</h3>
+          <h3 className="mt-8 text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.newsletter.title}</h3>
           <div className="mt-4">
-            <Newsletter />
+            <Newsletter text={data.newsletter} />
           </div>
         </div>
         </Reveal>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-white/50 sm:flex-row sm:px-6">
-          <p>© 2026 Vector Transit. All rights reserved. Powered by <a href="https://lestow.com" className="hover:text-white" target="_blank" rel="noopener noreferrer">Lestow</a></p>
-          <a href="#home" className="hover:text-white">Back to top ↑</a>
+          <p>
+            {data.copyright} Powered by{" "}
+            <a href={data.poweredBy.href} className="hover:text-white" target="_blank" rel="noopener noreferrer">
+              {data.poweredBy.label}
+            </a>
+          </p>
+          <a href={data.backToTop.href} className="hover:text-white">
+            {data.backToTop.label}
+          </a>
         </div>
       </div>
     </footer>
