@@ -1,13 +1,20 @@
 {
   "VectorTransit": {
-    "templateComponents": ["template-1"],
+    "templateComponents": [
+      "template-1"
+    ],
     "sections": {
       "Brand": {
         "variants": {
           "VectorBrand1": {
             "name": "Vector Transit",
             "tagline": "Logistics, redefined.",
-            "logo": { "src": "/image/logo.svg", "alt": "Vector Transit", "width": 140, "height": 51 },
+            "logo": {
+              "src": "/image/logo.svg",
+              "alt": "Vector Transit",
+              "width": 140,
+              "height": 51
+            },
             "logoMark": "/image/logo-mark.svg",
             "siteTitle": "Vector Transit | Logistics, Redefined",
             "siteDescription": "Road, ocean, air, rail and warehousing logistics. Delivery, perfected.",
@@ -18,15 +25,43 @@
       "Header": {
         "variants": {
           "VectorHeader1": {
-            "logo": { "src": "/image/logo.svg", "alt": "Vector Transit", "width": 132, "height": 48 },
+            "logo": {
+              "src": "/image/logo.svg",
+              "alt": "Vector Transit",
+              "width": 132,
+              "height": 48
+            },
             "navItems": [
-              { "id": "1", "label": "Home", "href": "#home" },
-              { "id": "2", "label": "About", "href": "#about" },
-              { "id": "3", "label": "Services", "href": "#services" },
-              { "id": "4", "label": "Gallery", "href": "#gallery" },
-              { "id": "5", "label": "Why Choose Us", "href": "#why-choose-us" }
+              {
+                "id": "1",
+                "label": "Home",
+                "href": "#home"
+              },
+              {
+                "id": "2",
+                "label": "About",
+                "href": "#about"
+              },
+              {
+                "id": "3",
+                "label": "Services",
+                "href": "#services"
+              },
+              {
+                "id": "4",
+                "label": "Gallery",
+                "href": "#gallery"
+              },
+              {
+                "id": "5",
+                "label": "Why Choose Us",
+                "href": "#why-choose-us"
+              }
             ],
-            "cta": { "label": "Get a Quote", "href": "#quote" }
+            "cta": {
+              "label": "Get a Quote",
+              "href": "#quote"
+            }
           }
         }
       },
@@ -35,14 +70,62 @@
           "VectorHero1": {
             "intervalMs": 5000,
             "slides": [
-              { "id": "1", "image": "/image/hero.svg", "alt": "Truck on a coastal road at sunset", "line1": "Logistics, Redefined.", "line2": "Delivery, Perfected." },
-              { "id": "2", "image": "/image/hero-bridge.svg", "alt": "Trucks crossing a suspension bridge at sunset", "line1": "Every Route.", "line2": "Every Bridge." },
-              { "id": "3", "image": "/image/service-ocean.svg", "alt": "Container ship at the port", "line1": "Oceans Apart.", "line2": "Never Out of Reach." },
-              { "id": "4", "image": "/image/hero-port-night.svg", "alt": "Container port lit up at night", "line1": "Ports That", "line2": "Never Sleep." },
-              { "id": "5", "image": "/image/service-air.svg", "alt": "Cargo plane taking off", "line1": "Air Cargo.", "line2": "At Full Speed." },
-              { "id": "6", "image": "/image/hero-convoy.svg", "alt": "Truck convoy on a mountain highway at dawn", "line1": "Built for", "line2": "the Long Haul." },
-              { "id": "7", "image": "/image/hero-warehouse.svg", "alt": "Inside a Vector Transit warehouse", "line1": "Stored Smart.", "line2": "Shipped Fast." },
-              { "id": "8", "image": "/image/hero-airport.svg", "alt": "Cargo plane at the airport at night", "line1": "Day or Night.", "line2": "Always Moving." }
+              {
+                "id": "1",
+                "image": "/image/hero.jpg",
+                "alt": "Semi truck on the highway under an orange sky",
+                "line1": "Logistics, Redefined.",
+                "line2": "Delivery, Perfected."
+              },
+              {
+                "id": "2",
+                "image": "/image/hero-bridge.jpg",
+                "alt": "Cargo ship sailing past a bridge and mountains",
+                "line1": "Every Route.",
+                "line2": "Every Bridge."
+              },
+              {
+                "id": "3",
+                "image": "/image/service-ocean.jpg",
+                "alt": "Container ship at sea",
+                "line1": "Oceans Apart.",
+                "line2": "Never Out of Reach."
+              },
+              {
+                "id": "4",
+                "image": "/image/hero-port-night.jpg",
+                "alt": "Port cranes lit up at night",
+                "line1": "Ports That",
+                "line2": "Never Sleep."
+              },
+              {
+                "id": "5",
+                "image": "/image/service-air.jpg",
+                "alt": "Airliner flying above the clouds",
+                "line1": "Air Cargo.",
+                "line2": "At Full Speed."
+              },
+              {
+                "id": "6",
+                "image": "/image/hero-convoy.jpg",
+                "alt": "Two semi trucks driving on a highway",
+                "line1": "Built for",
+                "line2": "the Long Haul."
+              },
+              {
+                "id": "7",
+                "image": "/image/hero-warehouse.jpg",
+                "alt": "Stacked crates inside a warehouse",
+                "line1": "Stored Smart.",
+                "line2": "Shipped Fast."
+              },
+              {
+                "id": "8",
+                "image": "/image/hero-airport.jpg",
+                "alt": "Plane taking off from a runway at night",
+                "line1": "Day or Night.",
+                "line2": "Always Moving."
+              }
             ]
           }
         }
@@ -51,10 +134,26 @@
         "variants": {
           "VectorStats1": {
             "stats": [
-              { "id": "1", "value": "25K+", "label": "Deliveries" },
-              { "id": "2", "value": "120+", "label": "Countries" },
-              { "id": "3", "value": "98%", "label": "On time" },
-              { "id": "4", "value": "24/7", "label": "Support" }
+              {
+                "id": "1",
+                "value": "25K+",
+                "label": "Deliveries"
+              },
+              {
+                "id": "2",
+                "value": "120+",
+                "label": "Countries"
+              },
+              {
+                "id": "3",
+                "value": "98%",
+                "label": "On time"
+              },
+              {
+                "id": "4",
+                "value": "24/7",
+                "label": "Support"
+              }
             ]
           }
         }
@@ -65,16 +164,39 @@
             "badge": "About us",
             "title": "Built to move the world.",
             "description": "One partner for road, sea, air and storage.",
-            "image": { "src": "/image/about.svg", "alt": "Vector Transit container yard" },
-            "experience": { "value": "18+", "label": "Years moving" },
+            "image": {
+              "src": "/image/about.jpg",
+              "alt": "Aerial view of a shipping container yard"
+            },
+            "experience": {
+              "value": "18+",
+              "label": "Years moving"
+            },
             "points": [
-              { "id": "1", "label": "Since 2008" },
-              { "id": "2", "label": "500+ trucks" },
-              { "id": "3", "label": "40 hubs" }
+              {
+                "id": "1",
+                "label": "Since 2008"
+              },
+              {
+                "id": "2",
+                "label": "500+ trucks"
+              },
+              {
+                "id": "3",
+                "label": "40 hubs"
+              }
             ],
             "images": [
-              { "id": "1", "src": "/image/service-warehouse.svg", "alt": "Distribution hub" },
-              { "id": "2", "src": "/image/service-ocean.svg", "alt": "Port operations" }
+              {
+                "id": "1",
+                "src": "/image/service-warehouse.jpg",
+                "alt": "Boxes on warehouse racks"
+              },
+              {
+                "id": "2",
+                "src": "/image/service-ocean.jpg",
+                "alt": "Container ship at sea"
+              }
             ]
           }
         }
@@ -84,14 +206,53 @@
           "VectorServices1": {
             "badge": "What we move",
             "title": "Our Services",
-            "cta": { "label": "Request quote →", "href": "#quote" },
+            "cta": {
+              "label": "Request quote →",
+              "href": "#quote"
+            },
             "services": [
-              { "id": "1", "title": "Road Freight", "text": "FTL & LTL across every route.", "image": "/image/service-road.svg", "icon": "Truck" },
-              { "id": "2", "title": "Ocean Freight", "text": "Port-to-port container shipping.", "image": "/image/service-ocean.svg", "icon": "Ship" },
-              { "id": "3", "title": "Air Cargo", "text": "Time-critical, worldwide.", "image": "/image/service-air.svg", "icon": "Plane" },
-              { "id": "4", "title": "Warehousing", "text": "Secure storage & fulfilment.", "image": "/image/service-warehouse.svg", "icon": "Warehouse" },
-              { "id": "5", "title": "Rail Freight", "text": "Bulk loads, lower emissions.", "image": "/image/service-rail.svg", "icon": "TrainFront" },
-              { "id": "6", "title": "Last-Mile Delivery", "text": "Right to the doorstep.", "image": "/image/service-lastmile.svg", "icon": "Package" }
+              {
+                "id": "1",
+                "title": "Road Freight",
+                "text": "FTL & LTL across every route.",
+                "image": "/image/service-road.jpg",
+                "icon": "Truck"
+              },
+              {
+                "id": "2",
+                "title": "Ocean Freight",
+                "text": "Port-to-port container shipping.",
+                "image": "/image/service-ocean.jpg",
+                "icon": "Ship"
+              },
+              {
+                "id": "3",
+                "title": "Air Cargo",
+                "text": "Time-critical, worldwide.",
+                "image": "/image/service-air.jpg",
+                "icon": "Plane"
+              },
+              {
+                "id": "4",
+                "title": "Warehousing",
+                "text": "Secure storage & fulfilment.",
+                "image": "/image/service-warehouse.jpg",
+                "icon": "Warehouse"
+              },
+              {
+                "id": "5",
+                "title": "Rail Freight",
+                "text": "Bulk loads, lower emissions.",
+                "image": "/image/service-rail.jpg",
+                "icon": "TrainFront"
+              },
+              {
+                "id": "6",
+                "title": "Last-Mile Delivery",
+                "text": "Right to the doorstep.",
+                "image": "/image/service-lastmile.jpg",
+                "icon": "Package"
+              }
             ]
           }
         }
@@ -99,9 +260,15 @@
       "Banner": {
         "variants": {
           "VectorBanner1": {
-            "bgImage": { "src": "/image/banner-night.svg", "alt": "Trucks on the highway at night" },
+            "bgImage": {
+              "src": "/image/banner-night.jpg",
+              "alt": "Highway traffic at night"
+            },
             "title": "Day or night, we keep moving.",
-            "cta": { "label": "Ship with us", "href": "#quote" }
+            "cta": {
+              "label": "Ship with us",
+              "href": "#quote"
+            }
           }
         }
       },
@@ -111,17 +278,68 @@
             "badge": "On the move",
             "title": "Gallery",
             "allLabel": "All",
-            "categories": ["Road", "Ocean", "Air", "Warehouse"],
+            "categories": [
+              "Road",
+              "Ocean",
+              "Air",
+              "Rail",
+              "Warehouse"
+            ],
             "items": [
-              { "id": "1", "src": "/image/gallery-1.svg", "alt": "Truck on a coastal road at night", "category": "Road" },
-              { "id": "2", "src": "/image/gallery-2.svg", "alt": "Container ship at the port by day", "category": "Ocean" },
-              { "id": "3", "src": "/image/gallery-3.svg", "alt": "Cargo plane at sunset", "category": "Air" },
-              { "id": "4", "src": "/image/gallery-4.svg", "alt": "Distribution hub at dawn", "category": "Warehouse" },
-              { "id": "5", "src": "/image/gallery-5.svg", "alt": "Freight train through the mountains", "category": "Road" },
-              { "id": "6", "src": "/image/gallery-6.svg", "alt": "Delivery vans in the city at night", "category": "Road" },
-              { "id": "7", "src": "/image/gallery-7.svg", "alt": "Container yard with crane", "category": "Ocean" },
-              { "id": "8", "src": "/image/gallery-8.svg", "alt": "Trucks on the highway at sunset", "category": "Road" },
-              { "id": "9", "src": "/image/gallery-9.svg", "alt": "Air freight terminal at dusk", "category": "Air" }
+              {
+                "id": "1",
+                "src": "/image/gallery-1.jpg",
+                "alt": "Truck on the highway at night",
+                "category": "Road"
+              },
+              {
+                "id": "2",
+                "src": "/image/gallery-2.jpg",
+                "alt": "Cargo ships docked at the pier",
+                "category": "Ocean"
+              },
+              {
+                "id": "3",
+                "src": "/image/gallery-3.jpg",
+                "alt": "Airplane taking off under a cloudy sky",
+                "category": "Air"
+              },
+              {
+                "id": "4",
+                "src": "/image/gallery-4.jpg",
+                "alt": "Tall shelving filled with boxes in a warehouse",
+                "category": "Warehouse"
+              },
+              {
+                "id": "5",
+                "src": "/image/gallery-5.jpg",
+                "alt": "Freight trains on a snowy mountain track",
+                "category": "Rail"
+              },
+              {
+                "id": "6",
+                "src": "/image/gallery-6.jpg",
+                "alt": "Delivery truck driving under an overpass",
+                "category": "Road"
+              },
+              {
+                "id": "7",
+                "src": "/image/gallery-7.jpg",
+                "alt": "Cargo ship loaded with containers at a busy port",
+                "category": "Ocean"
+              },
+              {
+                "id": "8",
+                "src": "/image/gallery-8.jpg",
+                "alt": "White trailer truck on the road",
+                "category": "Road"
+              },
+              {
+                "id": "9",
+                "src": "/image/gallery-9.jpg",
+                "alt": "Airport with planes on the apron",
+                "category": "Air"
+              }
             ]
           }
         }
@@ -131,14 +349,38 @@
           "VectorWhyChooseUs1": {
             "badge": "The Vector difference",
             "title": "Why Choose Us",
-            "bgImage": "/image/why-choose.svg",
+            "bgImage": "/image/why-choose.jpg",
             "reasons": [
-              { "id": "1", "title": "On-time delivery", "icon": "Clock" },
-              { "id": "2", "title": "Live tracking", "icon": "MapPin" },
-              { "id": "3", "title": "Fully insured", "icon": "ShieldCheck" },
-              { "id": "4", "title": "Global network", "icon": "Globe" },
-              { "id": "5", "title": "Fair pricing", "icon": "BadgeDollarSign" },
-              { "id": "6", "title": "24/7 support", "icon": "Headphones" }
+              {
+                "id": "1",
+                "title": "On-time delivery",
+                "icon": "Clock"
+              },
+              {
+                "id": "2",
+                "title": "Live tracking",
+                "icon": "MapPin"
+              },
+              {
+                "id": "3",
+                "title": "Fully insured",
+                "icon": "ShieldCheck"
+              },
+              {
+                "id": "4",
+                "title": "Global network",
+                "icon": "Globe"
+              },
+              {
+                "id": "5",
+                "title": "Fair pricing",
+                "icon": "BadgeDollarSign"
+              },
+              {
+                "id": "6",
+                "title": "24/7 support",
+                "icon": "Headphones"
+              }
             ]
           }
         }
@@ -149,23 +391,69 @@
             "badge": "Get a quote",
             "title": "Tell us where. We'll handle the rest.",
             "description": "Reply within 2 business hours.",
-            "bgImage": "/image/quote-bg.svg",
+            "bgImage": "/image/quote-bg.jpg",
             "referencePrefix": "VT",
             "submitLabel": "Get my quote",
             "fields": [
-              { "name": "name", "label": "Full name", "type": "text", "placeholder": "Jane Doe", "autoComplete": "name" },
-              { "name": "email", "label": "Email", "type": "email", "placeholder": "jane@company.com", "autoComplete": "email" },
-              { "name": "phone", "label": "Phone", "type": "tel", "placeholder": "+1 555 123 4567", "autoComplete": "tel" },
-              { "name": "weight", "label": "Weight (kg)", "type": "number", "placeholder": "1200", "autoComplete": "off" },
-              { "name": "origin", "label": "Pickup city", "type": "text", "placeholder": "Los Angeles", "autoComplete": "off" },
-              { "name": "destination", "label": "Delivery city", "type": "text", "placeholder": "Chicago", "autoComplete": "off" }
+              {
+                "name": "name",
+                "label": "Full name",
+                "type": "text",
+                "placeholder": "Jane Doe",
+                "autoComplete": "name"
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "placeholder": "jane@company.com",
+                "autoComplete": "email"
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "placeholder": "+1 555 123 4567",
+                "autoComplete": "tel"
+              },
+              {
+                "name": "weight",
+                "label": "Weight (kg)",
+                "type": "number",
+                "placeholder": "1200",
+                "autoComplete": "off"
+              },
+              {
+                "name": "origin",
+                "label": "Pickup city",
+                "type": "text",
+                "placeholder": "Los Angeles",
+                "autoComplete": "off"
+              },
+              {
+                "name": "destination",
+                "label": "Delivery city",
+                "type": "text",
+                "placeholder": "Chicago",
+                "autoComplete": "off"
+              }
             ],
             "cargo": {
               "label": "Cargo type",
               "placeholder": "Select cargo type",
-              "options": ["General cargo", "Refrigerated", "Hazardous", "Oversized", "Documents / parcels"]
+              "options": [
+                "General cargo",
+                "Refrigerated",
+                "Hazardous",
+                "Oversized",
+                "Documents / parcels"
+              ]
             },
-            "message": { "label": "Notes", "placeholder": "Pickup date, special handling…", "maxLength": 500 },
+            "message": {
+              "label": "Notes",
+              "placeholder": "Pickup date, special handling…",
+              "maxLength": 500
+            },
             "success": {
               "title": "Quote request received",
               "text": "We'll be in touch shortly.",
@@ -177,13 +465,38 @@
       "Footer": {
         "variants": {
           "VectorFooter1": {
-            "logo": { "src": "/image/logo.svg", "alt": "Vector Transit", "width": 140, "height": 51 },
+            "logo": {
+              "src": "/image/logo.svg",
+              "alt": "Vector Transit",
+              "width": 140,
+              "height": 51
+            },
             "tagline": "Logistics, redefined.",
             "socials": [
-              { "id": "1", "label": "Facebook", "href": "https://www.facebook.com/", "icon": "facebook" },
-              { "id": "2", "label": "Instagram", "href": "https://www.instagram.com/", "icon": "instagram" },
-              { "id": "3", "label": "LinkedIn", "href": "https://www.linkedin.com/", "icon": "linkedin" },
-              { "id": "4", "label": "X", "href": "https://x.com/", "icon": "x" }
+              {
+                "id": "1",
+                "label": "Facebook",
+                "href": "https://www.facebook.com/",
+                "icon": "facebook"
+              },
+              {
+                "id": "2",
+                "label": "Instagram",
+                "href": "https://www.instagram.com/",
+                "icon": "instagram"
+              },
+              {
+                "id": "3",
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/",
+                "icon": "linkedin"
+              },
+              {
+                "id": "4",
+                "label": "X",
+                "href": "https://x.com/",
+                "icon": "x"
+              }
             ],
             "exploreTitle": "Explore",
             "servicesTitle": "Services",
@@ -200,8 +513,14 @@
               "success": "Thanks — you're subscribed."
             },
             "copyright": "© 2026 Vector Transit. All rights reserved.",
-            "poweredBy": { "label": "Lestow", "href": "https://lestow.com" },
-            "backToTop": { "label": "Back to top ↑", "href": "#home" }
+            "poweredBy": {
+              "label": "Lestow",
+              "href": "https://lestow.com"
+            },
+            "backToTop": {
+              "label": "Back to top ↑",
+              "href": "#home"
+            }
           }
         }
       }
