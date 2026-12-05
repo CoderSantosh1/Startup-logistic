@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #5a0a26;
+  --color-brand-dark: #3a0618;
+  --color-brand-light: #8a1a40;
+  --color-cream: #f7f2ec;
+  --color-ink: #1f1418;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.12) translateX(2%);
+  }
+  to {
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px) skewY(3deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s ease-out both;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 18s ease-in-out infinite alternate;
+}
+
+.animate-ken-burns {
+  animation: ken-burns 7s ease-out both;
+}
+
+.animate-slide-in {
+  animation: slide-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-progress {
+  animation: progress linear both;
+}
+
+.animate-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal-up {
+  transform: translateY(48px);
+}
+.reveal-down {
+  transform: translateY(-48px);
+}
+.reveal-left {
+  transform: translateX(-70px);
+}
+.reveal-right {
+  transform: translateX(70px);
+}
+.reveal-zoom {
+  transform: scale(0.88);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animated underline under section titles */
+.title-line {
+  display: block;
+  height: 3px;
+  width: 0;
+  margin: 18px auto 0;
+  background: currentColor;
+  transition: width 1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.is-visible .title-line {
+  width: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-slow-zoom,
+  .animate-ken-burns,
+  .animate-slide-in,
+  .animate-float {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
