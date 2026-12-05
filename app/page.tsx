@@ -18,7 +18,7 @@ export default function Home() {
         <Stats />
         <About />
         <Services />
-        <Banner />
+        {/* <Banner /> */}
         <Gallery />
         <WhyChooseUs />
         <QuoteForm />
