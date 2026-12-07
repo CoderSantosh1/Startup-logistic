@@ -75,7 +75,7 @@ export default function QuoteForm({ data = site.quote }: SectionProps<QuoteFormD
             </div>
           ) : (
             <>
-              <div className="grid gap-x-3 gap-y-2.5 sm:grid-cols-2 md:grid-cols-3">
+              <div className="grid gap-x-3 gap-y-2.5 sm:grid-cols-2 md:grid-cols-2">
                 {fields.map((f) => (
                   <div key={f.name}>
                     <label htmlFor={`quote-${f.name}`} className="block text-xs font-medium text-ink/85">
