@@ -45,40 +45,40 @@ export default function QuoteForm({ data = site.quote }: SectionProps<QuoteFormD
 
   const show = (n: keyof QuoteInput) => (touched[n] ? errors[n] : undefined);
   const inputCls = (n: keyof QuoteInput) =>
-    `mt-1.5 w-full rounded-sm border bg-white px-4 py-3 text-ink outline-none transition placeholder:text-ink/35 focus:ring-2 ${
+    `mt-1 w-full rounded-sm border bg-white px-3 py-2 text-sm leading-5 text-ink outline-none transition placeholder:text-ink/35 focus:ring-2 ${
       show(n) ? "border-red-500 focus:ring-red-200" : "border-ink/15 focus:border-brand focus:ring-brand/20"
     }`;
 
   return (
-    <section id="quote" className="relative isolate overflow-hidden py-20 sm:py-28">
+    <section id="quote" className="relative isolate overflow-hidden py-8 sm:py-12">
       <Image src={data.bgImage} alt="" fill sizes="100vw" className="animate-slow-zoom -z-10 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/40 to-black/20" />
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-        <Reveal variant="left" className="text-white">
-          <p className="text-sm font-medium tracking-[0.25em] text-white/70 uppercase">{data.badge}</p>
-          <h2 className="mt-3 text-4xl tracking-tight sm:text-6xl">{data.title}</h2>
-          <p className="mt-4 text-lg text-white/80">{data.description}</p>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/45 to-black/25" />
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8">
+        <Reveal variant="left" className="text-white lg:col-span-4">
+          <p className="text-xs font-medium tracking-[0.25em] text-white/70 uppercase">{data.badge}</p>
+          <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl lg:text-5xl">{data.title}</h2>
+          <p className="mt-2.5 text-sm text-white/80 sm:text-base">{data.description}</p>
         </Reveal>
 
-        <Reveal variant="right" delay={150}>
-        <form noValidate onSubmit={onSubmit} className="rounded-sm bg-white p-6 shadow-2xl sm:p-8" aria-describedby="quote-status">
+        <Reveal variant="right" delay={150} className="lg:col-span-8">
+        <form noValidate onSubmit={onSubmit} className="rounded-sm bg-white p-4 shadow-2xl sm:p-5" aria-describedby="quote-status">
           {status.kind === "sent" ? (
-            <div className="py-10 text-center" role="status">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-700">✓</div>
-              <h3 className="mt-4 text-2xl font-medium">{data.success.title}</h3>
-              <p className="mt-2 text-ink/70">
+            <div className="py-6 text-center" role="status">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl text-green-700">✓</div>
+              <h3 className="mt-3 text-xl font-medium">{data.success.title}</h3>
+              <p className="mt-1.5 text-sm text-ink/70">
                 Reference <strong>{status.reference}</strong>. {data.success.text}
               </p>
-              <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-6 rounded-sm bg-brand px-6 py-3 font-medium text-white uppercase hover:bg-brand-light">
+              <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-4 rounded-sm bg-brand px-5 py-2.5 text-sm font-medium text-white uppercase hover:bg-brand-light">
                 {data.success.buttonLabel}
               </button>
             </div>
           ) : (
             <>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-x-3 gap-y-2.5 sm:grid-cols-2 md:grid-cols-3">
                 {fields.map((f) => (
                   <div key={f.name}>
-                    <label htmlFor={`quote-${f.name}`} className="text-sm font-medium">
+                    <label htmlFor={`quote-${f.name}`} className="block text-xs font-medium text-ink/85">
                       {f.label} <span className="text-brand">*</span>
                     </label>
                     <input
@@ -97,14 +97,14 @@ export default function QuoteForm({ data = site.quote }: SectionProps<QuoteFormD
                       className={inputCls(f.name)}
                     />
                     {show(f.name) && (
-                      <p id={`quote-${f.name}-error`} className="mt-1 text-sm text-red-600">
+                      <p id={`quote-${f.name}-error`} className="mt-0.5 text-xs text-red-600">
                         {show(f.name)}
                       </p>
                     )}
                   </div>
                 ))}
-                <div className="sm:col-span-2">
-                  <label htmlFor="quote-cargoType" className="text-sm font-medium">
+                <div className="md:col-span-1">
+                  <label htmlFor="quote-cargoType" className="block text-xs font-medium text-ink/85">
                     {data.cargo.label} <span className="text-brand">*</span>
                   </label>
                   <select
@@ -125,37 +125,39 @@ export default function QuoteForm({ data = site.quote }: SectionProps<QuoteFormD
                     ))}
                   </select>
                   {show("cargoType") && (
-                    <p id="quote-cargoType-error" className="mt-1 text-sm text-red-600">
+                    <p id="quote-cargoType-error" className="mt-0.5 text-xs text-red-600">
                       {show("cargoType")}
                     </p>
                   )}
                 </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="quote-message" className="text-sm font-medium">
-                    {data.message.label} <span className="text-ink/50">(optional)</span>
-                  </label>
+                <div className="sm:col-span-2 md:col-span-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="quote-message" className="text-xs font-medium text-ink/85">
+                      {data.message.label} <span className="text-ink/50">(optional)</span>
+                    </label>
+                    <span className="text-[11px] text-ink/50">{values.message.length}/{data.message.maxLength}</span>
+                  </div>
                   <textarea
                     id="quote-message"
                     name="message"
-                    rows={3}
+                    rows={1}
                     maxLength={data.message.maxLength}
                     value={values.message}
                     onChange={onChange}
                     onBlur={() => onBlur("message")}
                     aria-invalid={Boolean(show("message"))}
-                    className={inputCls("message")}
+                    className={`${inputCls("message")} min-h-[38px] resize-y`}
                     placeholder={data.message.placeholder}
                   />
-                  <p className="mt-1 text-right text-xs text-ink/50">{values.message.length}/{data.message.maxLength}</p>
                 </div>
               </div>
-              <p id="quote-status" role="alert" className="mt-2 min-h-5 text-sm text-red-600">
+              <p id="quote-status" role="alert" className={status.kind === "error" ? "mt-2 text-xs text-red-600" : "sr-only"}>
                 {status.kind === "error" ? status.message : ""}
               </p>
               <button
                 type="submit"
                 disabled={status.kind === "sending"}
-                className="mt-2 w-full rounded-sm bg-brand px-6 py-4 font-medium tracking-wide text-white uppercase transition hover:bg-brand-light disabled:opacity-60"
+                className="mt-3 w-full rounded-sm bg-brand px-5 py-2.5 text-sm font-medium tracking-wide text-white uppercase transition hover:bg-brand-light disabled:opacity-60"
               >
                 {status.kind === "sending" ? "Sending…" : data.submitLabel}
               </button>

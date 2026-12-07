@@ -42,16 +42,16 @@ function Newsletter({ text }: { text: FooterData["newsletter"] }) {
           }}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "newsletter-error" : undefined}
-          className={`min-w-0 flex-1 rounded-l-sm border bg-white/5 px-4 py-3 text-white outline-none placeholder:text-white/40 focus:bg-white/10 ${
+          className={`min-w-0 flex-1 rounded-l-sm border bg-white/5 px-3 py-2 text-sm text-white outline-none placeholder:text-white/40 focus:bg-white/10 ${
             error ? "border-red-400" : "border-white/20"
           }`}
         />
-        <button type="submit" className="rounded-r-sm bg-white px-5 font-medium text-brand hover:bg-cream">
+        <button type="submit" className="rounded-r-sm bg-white px-4 py-2 text-sm font-medium text-brand hover:bg-cream">
           {text.buttonLabel}
         </button>
       </div>
       {error && (
-        <p id="newsletter-error" className="mt-1.5 text-sm text-red-300">
+        <p id="newsletter-error" className="mt-1 text-xs text-red-300">
           {error}
         </p>
       )}
@@ -65,15 +65,15 @@ export default function Footer({ data = site.footer }: SectionProps<FooterData>)
   const services = site.services.services;
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:py-10">
         <Reveal variant="up" delay={0}>
         <div>
           <Image src={data.logo.src} alt={data.logo.alt} width={data.logo.width} height={data.logo.height} />
-          <p className="mt-5 text-white/60">{data.tagline}</p>
-          <ul className="mt-6 flex gap-3">
+          <p className="mt-3 text-sm text-white/60">{data.tagline}</p>
+          <ul className="mt-4 flex gap-2.5">
             {data.socials.map((s) => (
               <li key={s.id}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition hover:bg-white hover:text-brand">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition hover:bg-white hover:text-brand">
                   <SocialIcon name={s.icon} />
                 </a>
               </li>
@@ -84,8 +84,8 @@ export default function Footer({ data = site.footer }: SectionProps<FooterData>)
 
         <Reveal variant="up" delay={120}>
         <nav aria-label="Footer">
-          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.exploreTitle}</h3>
-          <ul className="mt-5 space-y-3">
+          <h3 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">{data.exploreTitle}</h3>
+          <ul className="mt-3 space-y-1.5 text-sm">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <a href={l.href} className="text-white/80 transition hover:text-white">
@@ -104,8 +104,8 @@ export default function Footer({ data = site.footer }: SectionProps<FooterData>)
 
         <Reveal variant="up" delay={240}>
         <div>
-          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.servicesTitle}</h3>
-          <ul className="mt-5 space-y-3">
+          <h3 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">{data.servicesTitle}</h3>
+          <ul className="mt-3 space-y-1.5 text-sm">
             {services.map((s) => (
               <li key={s.id}>
                 <a href="#services" className="text-white/80 transition hover:text-white">
@@ -119,40 +119,40 @@ export default function Footer({ data = site.footer }: SectionProps<FooterData>)
 
         <Reveal variant="up" delay={360}>
         <div>
-          <h3 className="text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.contactTitle}</h3>
+          <h3 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">{data.contactTitle}</h3>
 
-          <address className="mt-5 space-y-4 text-sm text-white/70 not-italic">
-            <p className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-white" aria-hidden />
+          <address className="mt-3 space-y-2 text-sm text-white/70 not-italic">
+            <p className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden />
               <a href={mapHref(contact.address)} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
                 {contact.address}
               </a>
             </p>
 
-            <p className="flex items-center gap-3">
-              <Mail className="h-5 w-5 shrink-0 text-white" aria-hidden />
+            <p className="flex items-center gap-2.5">
+              <Mail className="h-4 w-4 shrink-0 text-white" aria-hidden />
               <a href={mailHref(contact.email)} className="transition hover:text-white">
                 {contact.email}
               </a>
             </p>
 
-            <p className="flex items-center gap-3">
-              <Phone className="h-5 w-5 shrink-0 text-white" aria-hidden />
+            <p className="flex items-center gap-2.5">
+              <Phone className="h-4 w-4 shrink-0 text-white" aria-hidden />
               <a href={telHref(contact.phone)} className="transition hover:text-white">
                 {contact.phone}
               </a>
             </p>
           </address>
 
-          <h3 className="mt-8 text-sm font-medium tracking-[0.2em] text-white/50 uppercase">{data.newsletter.title}</h3>
-          <div className="mt-4">
+          <h3 className="mt-5 text-xs font-medium tracking-[0.2em] text-white/50 uppercase">{data.newsletter.title}</h3>
+          <div className="mt-2.5">
             <Newsletter text={data.newsletter} />
           </div>
         </div>
         </Reveal>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-white/50 sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-3.5 text-xs text-white/50 sm:flex-row sm:px-6">
           <p>
             {data.copyright} Powered by{" "}
             <a href={data.poweredBy.href} className="hover:text-white" target="_blank" rel="noopener noreferrer">

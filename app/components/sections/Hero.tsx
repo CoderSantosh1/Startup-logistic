@@ -21,7 +21,7 @@ export default function Hero({ data = site.hero }: SectionProps<HeroData>) {
       id="home"
       aria-roledescription="carousel"
       aria-label="Highlights"
-      className="relative isolate flex h-svh min-h-[560px] items-end overflow-hidden bg-ink"
+      className="relative isolate flex h-svh min-h-[560px] items-center overflow-hidden bg-ink sm:items-end"
     >
       {slides.map((s, i) => (
         <div
@@ -40,9 +40,9 @@ export default function Hero({ data = site.hero }: SectionProps<HeroData>) {
           />
         </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/20 via-black/5 to-black/65" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/25 via-black/30 to-black/60 sm:from-black/20 sm:via-black/5 sm:to-black/65" />
 
-      <div className="mx-auto w-full max-w-7xl px-4 pb-24 text-center sm:px-6 sm:pb-28" aria-live="polite">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-0 text-center sm:px-6 sm:pb-28" aria-live="polite">
         <h1 key={index} className="text-5xl leading-[0.95] font-normal tracking-tight text-white drop-shadow-lg sm:text-7xl lg:text-[104px]">
           <span className="animate-slide-in block">{slide.line1}</span>
           <span className="animate-slide-in block [animation-delay:180ms]">{slide.line2}</span>
