@@ -72,56 +72,56 @@
             "slides": [
               {
                 "id": "1",
-                "image": "/image/hero.jpg",
+                "image": "/image/hero.webp",
                 "alt": "Semi truck on the highway under an orange sky",
                 "line1": "Logistics.",
                 "line2": "Delivery, Perfected."
               },
               {
                 "id": "2",
-                "image": "/image/hero-bridge.jpg",
+                "image": "/image/hero-bridge.webp",
                 "alt": "Cargo ship sailing past a bridge and mountains",
                 "line1": "Every Route.",
                 "line2": "Every Bridge."
               },
               {
                 "id": "3",
-                "image": "/image/service-ocean.jpg",
+                "image": "/image/service-ocean.webp",
                 "alt": "Container ship at sea",
                 "line1": "Oceans Apart.",
                 "line2": "Never Out of Reach."
               },
               {
                 "id": "4",
-                "image": "/image/hero-port-night.jpg",
+                "image": "/image/hero-port-night.webp",
                 "alt": "Port cranes lit up at night",
                 "line1": "Ports That",
                 "line2": "Never Sleep."
               },
               {
                 "id": "5",
-                "image": "/image/service-air.jpg",
+                "image": "/image/service-air.webp",
                 "alt": "Airliner flying above the clouds",
                 "line1": "Air Cargo.",
                 "line2": "At Full Speed."
               },
               {
                 "id": "6",
-                "image": "/image/hero-convoy.jpg",
+                "image": "/image/hero-convoy.webp",
                 "alt": "Two semi trucks driving on a highway",
                 "line1": "Built for",
                 "line2": "the Long Haul."
               },
               {
                 "id": "7",
-                "image": "/image/hero-warehouse.jpg",
+                "image": "/image/hero-warehouse.webp",
                 "alt": "Stacked crates inside a warehouse",
                 "line1": "Stored Smart.",
                 "line2": "Shipped Fast."
               },
               {
                 "id": "8",
-                "image": "/image/hero-airport.jpg",
+                "image": "/image/hero-airport.webp",
                 "alt": "Plane taking off from a runway at night",
                 "line1": "Day or Night.",
                 "line2": "Always Moving."
@@ -165,7 +165,7 @@
             "title": "Built to move the world.",
             "description": "One partner for road, sea, air and storage.",
             "image": {
-              "src": "/image/about.jpg",
+              "src": "/image/about.webp",
               "alt": "Aerial view of a shipping container yard"
             },
             "experience": {
@@ -189,12 +189,12 @@
             "images": [
               {
                 "id": "1",
-                "src": "/image/service-warehouse.jpg",
+                "src": "/image/service-warehouse.webp",
                 "alt": "Boxes on warehouse racks"
               },
               {
                 "id": "2",
-                "src": "/image/service-ocean.jpg",
+                "src": "/image/service-ocean.webp",
                 "alt": "Container ship at sea"
               }
             ]
@@ -215,42 +215,42 @@
                 "id": "1",
                 "title": "Road Freight",
                 "text": "FTL & LTL across every route.",
-                "image": "/image/service-road.jpg",
+                "image": "/image/service-road.webp",
                 "icon": "Truck"
               },
               {
                 "id": "2",
                 "title": "Ocean Freight",
                 "text": "Port-to-port container shipping.",
-                "image": "/image/service-ocean.jpg",
+                "image": "/image/service-ocean.webp",
                 "icon": "Ship"
               },
               {
                 "id": "3",
                 "title": "Air Cargo",
                 "text": "Time-critical, worldwide.",
-                "image": "/image/service-air.jpg",
+                "image": "/image/service-air.webp",
                 "icon": "Plane"
               },
               {
                 "id": "4",
                 "title": "Warehousing",
                 "text": "Secure storage & fulfilment.",
-                "image": "/image/service-warehouse.jpg",
+                "image": "/image/service-warehouse.webp",
                 "icon": "Warehouse"
               },
               {
                 "id": "5",
                 "title": "Rail Freight",
                 "text": "Bulk loads, lower emissions.",
-                "image": "/image/service-rail.jpg",
+                "image": "/image/service-rail.webp",
                 "icon": "TrainFront"
               },
               {
                 "id": "6",
                 "title": "Last-Mile Delivery",
                 "text": "Right to the doorstep.",
-                "image": "/image/service-lastmile.jpg",
+                "image": "/image/service-lastmile.webp",
                 "icon": "Package"
               }
             ]
@@ -261,7 +261,7 @@
         "variants": {
           "VectorBanner1": {
             "bgImage": {
-              "src": "/image/banner-night.jpg",
+              "src": "/image/hero-port-night.webp",
               "alt": "Highway traffic at night"
             },
             "title": "Day or night, we keep moving.",
@@ -288,55 +288,55 @@
             "items": [
               {
                 "id": "1",
-                "src": "/image/gallery-1.jpg",
+                "src": "/image/gallery-1.webp",
                 "alt": "Truck on the highway at night",
                 "category": "Road"
               },
               {
                 "id": "2",
-                "src": "/image/gallery-2.jpg",
+                "src": "/image/gallery-2.webp",
                 "alt": "Cargo ships docked at the pier",
                 "category": "Ocean"
               },
               {
                 "id": "3",
-                "src": "/image/gallery-3.jpg",
+                "src": "/image/gallery-3.webp",
                 "alt": "Airplane taking off under a cloudy sky",
                 "category": "Air"
               },
               {
                 "id": "4",
-                "src": "/image/gallery-4.jpg",
+                "src": "/image/gallery-4.webp",
                 "alt": "Tall shelving filled with boxes in a warehouse",
                 "category": "Warehouse"
               },
               {
                 "id": "5",
-                "src": "/image/gallery-5.jpg",
+                "src": "/image/gallery-5.webp",
                 "alt": "Freight trains on a snowy mountain track",
                 "category": "Rail"
               },
               {
                 "id": "6",
-                "src": "/image/gallery-6.jpg",
+                "src": "/image/gallery-6.webp",
                 "alt": "Delivery truck driving under an overpass",
                 "category": "Road"
               },
               {
                 "id": "7",
-                "src": "/image/gallery-7.jpg",
+                "src": "/image/gallery-7.webp",
                 "alt": "Cargo ship loaded with containers at a busy port",
                 "category": "Ocean"
               },
               {
                 "id": "8",
-                "src": "/image/gallery-8.jpg",
+                "src": "/image/gallery-8.webp",
                 "alt": "White trailer truck on the road",
                 "category": "Road"
               },
               {
                 "id": "9",
-                "src": "/image/gallery-9.jpg",
+                "src": "/image/gallery-9.webp",
                 "alt": "Airport with planes on the apron",
                 "category": "Air"
               }
@@ -349,7 +349,7 @@
           "VectorWhyChooseUs1": {
             "badge": "The Vector difference",
             "title": "Why Choose Us",
-            "bgImage": "/image/why-choose.jpg",
+            "bgImage": "/image/why-choose.webp",
             "reasons": [
               {
                 "id": "1",
@@ -391,7 +391,7 @@
             "badge": "Get a quote",
             "title": "Tell us where. We'll handle the rest.",
             "description": "Reply within 2 business hours.",
-            "bgImage": "/image/quote-bg.jpg",
+            "bgImage": "/image/quote-bg.webp",
             "referencePrefix": "VT",
             "submitLabel": "Get my quote",
             "fields": [

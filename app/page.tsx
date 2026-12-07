@@ -1,7 +1,6 @@
 import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
 import About from "./components/sections/About";
-import Banner from "./components/sections/Banner";
 import Gallery from "./components/sections/Gallery";
 import Hero from "./components/sections/Hero";
 import QuoteForm from "./components/sections/QuoteForm";
@@ -18,7 +17,6 @@ export default function Home() {
         <Stats />
         <About />
         <Services />
-        {/* <Banner /> */}
         <Gallery />
         <WhyChooseUs />
         <QuoteForm />
